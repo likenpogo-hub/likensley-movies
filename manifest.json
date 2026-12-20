@@ -1,0 +1,8 @@
+{
+  "name": "LIKENSLEY MOVIES",
+  "short_name": "Likensley",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#080b14"
+}

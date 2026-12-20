@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>LIKENSLEY MOVIES</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#080b14;--panel:#111827;--blue:#168bff;--red:#f04455;--muted:#a8b2c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 16px 14px;background:linear-gradient(120deg,#101a31,#080b14)}
+.brand{font-size:21px;font-weight:900;letter-spacing:1px}.brand span{color:var(--blue)}
+header p{margin:7px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:9px;overflow:auto;padding:13px 14px;position:sticky;top:0;background:#080b14;z-index:2}
+nav button,.pill{border:1px solid #273449;background:#111827;color:white;border-radius:20px;padding:9px 13px;white-space:nowrap}
+nav button.active{background:var(--blue);border-color:var(--blue)}
+main{padding:5px 14px 35px}.hero{background:linear-gradient(120deg,#15365b,#17172b);padding:20px;border-radius:18px;margin:8px 0 22px}
+.hero small{color:#b8d9ff}.hero h1{font-size:25px;margin:9px 0}.hero p{color:#d2d9e5;font-size:13px;line-height:1.5}
+.search{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #2b3548;background:#111827;color:#fff;margin-bottom:22px;font-size:15px}
+h2{font-size:18px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #202b3d;border-radius:14px;overflow:hidden}
+.poster{height:135px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:900;font-size:18px;background:linear-gradient(135deg,#174a7d,#321b4c)}
+.card:nth-child(2n) .poster{background:linear-gradient(135deg,#762b3b,#20284e)}
+.card h3{font-size:14px;margin:10px 10px 4px}.card p{font-size:11px;color:var(--muted);margin:0 10px 11px}
+.card button{margin:0 10px 12px;background:var(--blue);border:0;color:white;border-radius:8px;padding:8px 10px}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:25px}
+footer{text-align:center;color:#748096;padding:18px;font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="brand">LIKENSLEY <span>MOVIES</span></div><p>Fim ak seri — tout nan yon sèl kote</p></header>
+<nav id="nav">
+<button class="active" data-cat="Tout">Tout</button><button data-cat="Fim ayisyen">🇭🇹 Fim ayisyen</button><button data-cat="Aksyon">Aksyon</button><button data-cat="Seri">Seri</button><button data-cat="Favori">♡ Favori</button>
+</nav>
+<main>
+<section class="hero"><small>BYENVINI SOU</small><h1>LIKENSLEY MOVIES</h1><p>Dekouvri fim ak seri ou renmen. Sa a se premye modèl aplikasyon an; videyo ak peman ap ajoute apre.</p><span class="pill">Gade • Dekouvri • Pataje</span></section>
+<input class="search" id="search" placeholder="🔍 Chèche yon fim oswa yon seri...">
+<h2 id="heading">Fim ak seri popilè</h2>
+<div class="grid" id="grid"></div>
+<p class="note">Nòt: Kat sa yo se egzanp pou teste konsepsyon an. Mete sèlman fim/seri ou posede oswa ou gen pèmisyon pou distribye. Pa gen videyo reyèl oswa peman aktive nan premye modèl sa a.</p>
+</main>
+<footer>© LIKENSLEY MOVIES</footer>
+<script>
+const items=[
+ {name:"Istwa Lakay",cat:"Fim ayisyen",desc:"Egzanp fim ayisyen"},
+ {name:"Aksyon San Limit",cat:"Aksyon",desc:"Egzanp fim aksyon"},
+ {name:"Sekrè Fanmi",cat:"Seri",desc:"Egzanp seri"},
+ {name:"Retou Ewo a",cat:"Aksyon",desc:"Egzanp fim aksyon"},
+ {name:"Lanmou ak Destine",cat:"Fim ayisyen",desc:"Egzanp fim ayisyen"},
+ {name:"Chimen Verite",cat:"Seri",desc:"Egzanp seri"}
+];
+let category="Tout", favorites=[];
+const grid=document.querySelector("#grid"), search=document.querySelector("#search"), heading=document.querySelector("#heading");
+function render(){
+ const q=search.value.toLowerCase();
+ const shown=items.filter(x=>(category==="Tout"|| (category==="Favori"?favorites.includes(x.name):x.cat===category))&&(x.name.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));
+ heading.textContent=category==="Tout"?"Fim ak seri popilè":category;
+ grid.innerHTML=shown.map(x=>`<article class="card"><div class="poster">${x.name}</div><h3>${x.name}</h3><p>${x.desc}</p><button onclick="toggleFav('${x.name.replaceAll("'","\\'")}')">${favorites.includes(x.name)?"Retire favori":"♡ Favori"}</button></article>`).join("")||"<p>Pa gen rezilta.</p>";
+}
+function toggleFav(n){favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];render()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;render()}));
+search.addEventListener("input",render);render();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
